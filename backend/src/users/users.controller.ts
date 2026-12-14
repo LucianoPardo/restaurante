@@ -3,7 +3,7 @@ import { UsersService } from './users.service';
 import { CreateUserDto } from './dto/create-user.dto';
 import { Public } from '../auth/decorators/public.decorator';
 import { CurrentUser } from '../auth/decorators/current-user.decorator';
-import type { JwtPayload } from '../auth/jwt-payload.interface';
+import type { AuthenticatedUser } from '../auth/jwt-payload.interface';
 import { UpdateProfileDto } from './dto/update-profile.dto';
 
 @Controller('users')
@@ -17,13 +17,13 @@ export class UsersController {
   }
 
   @Get('me')
-  findMe(@CurrentUser() user: JwtPayload) {
+  findMe(@CurrentUser() user: AuthenticatedUser) {
     return this.usersService.findOne(user.sub);
   }
 
   @Patch('me')
   updateMe(
-    @CurrentUser() user: JwtPayload,
+    @CurrentUser() user: AuthenticatedUser,
     @Body() updateProfileDto: UpdateProfileDto,
   ) {
     return this.usersService.updateProfile(user.sub, updateProfileDto);

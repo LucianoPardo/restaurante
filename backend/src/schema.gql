@@ -126,6 +126,7 @@ input UpdateEmployeeInput {
 }
 
 input UpdateProfileInput {
+  currentPassword: String
   direccion: String
   email: String
   lastName: String

@@ -72,8 +72,13 @@ export class UsersService implements OnApplicationBootstrap {
     return await this.usersRepository.findOneBy({ email });
   }
 
+  // Como findOne, pero devuelve null en vez de lanzar un error (lo usa el AuthGuard)
+  async findById(id: number) {
+    return await this.usersRepository.findOneBy({ id });
+  }
+
   async findOne(id: number) {
-    const user = await this.usersRepository.findOneBy({ id });
+    const user = await this.findById(id);
     if (!user) {
       throw new NotFoundException('Usuario no encontrado');
     }
@@ -84,7 +89,25 @@ export class UsersService implements OnApplicationBootstrap {
 
   async updateProfile(id: number, updateProfileDto: UpdateProfileDto) {
     const user = await this.findOne(id);
-    return await this.applyChanges(user, updateProfileDto);
+    const { currentPassword, ...changes } = updateProfileDto;
+
+    // Con el email y la contraseña alguien podría quedarse con la cuenta
+    // (por ejemplo, desde una sesión que quedó abierta): para cambiarlos
+    // hay que demostrar que se conoce la contraseña actual
+    const changesEmail =
+      changes.email !== undefined && changes.email !== user.email;
+    if (changesEmail || changes.password) {
+      if (!currentPassword) {
+        throw new BadRequestException(
+          'Para cambiar el email o la contraseña escribe tu contraseña actual',
+        );
+      }
+      if (!(await bcrypt.compare(currentPassword, user.password))) {
+        throw new BadRequestException('La contraseña actual no es correcta');
+      }
+    }
+
+    return await this.applyChanges(user, changes);
   }
 
   // ---------- Gestión de empleados (admin) ----------

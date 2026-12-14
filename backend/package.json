@@ -28,8 +28,8 @@
     "@nestjs/core": "^11.0.1",
     "@nestjs/graphql": "^13.4.5",
     "@nestjs/jwt": "^12.0.3",
-    "@nestjs/mapped-types": "*",
     "@nestjs/platform-express": "^11.0.1",
+    "@nestjs/throttler": "^6.8.0",
     "@nestjs/typeorm": "^12.0.2",
     "bcryptjs": "^3.0.3",
     "class-transformer": "^0.5.1",
@@ -46,6 +46,8 @@
     "@nestjs/cli": "^11.0.0",
     "@nestjs/schematics": "^11.0.0",
     "@nestjs/testing": "^11.0.1",
+    "@swc/core": "^1.16.30",
+    "@swc/jest": "^0.2.39",
     "@types/express": "^5.0.0",
     "@types/jest": "^30.0.0",
     "@types/node": "^24.0.0",
@@ -74,8 +76,12 @@
     "rootDir": "src",
     "testRegex": ".*\\.spec\\.ts$",
     "transform": {
-      "^.+\\.(t|j)s$": "ts-jest"
+      "^.+\\.ts$": "ts-jest",
+      "^.+\\.js$": "@swc/jest"
     },
+    "transformIgnorePatterns": [
+      "node_modules[\\\\/](?!@nestjs[\\\\/](typeorm|config|jwt)[\\\\/])"
+    ],
     "collectCoverageFrom": [
       "**/*.(t|j)s"
     ],

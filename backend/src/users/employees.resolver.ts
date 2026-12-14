@@ -1,7 +1,7 @@
 import { Args, Int, Mutation, Query, Resolver } from '@nestjs/graphql';
 import { CurrentUser } from '../auth/decorators/current-user.decorator';
 import { Roles } from '../auth/decorators/roles.decorator';
-import type { JwtPayload } from '../auth/jwt-payload.interface';
+import type { AuthenticatedUser } from '../auth/jwt-payload.interface';
 import { MessageResponse } from '../common/message.response';
 import { CreateEmployeeDto } from './dto/create-employee.dto';
 import { UpdateEmployeeDto } from './dto/update-employee.dto';
@@ -34,7 +34,7 @@ export class EmployeesResolver {
   updateEmployee(
     @Args('id', { type: () => Int }) id: number,
     @Args('input') input: UpdateEmployeeDto,
-    @CurrentUser() me: JwtPayload,
+    @CurrentUser() me: AuthenticatedUser,
   ) {
     return this.usersService.updateEmployee(id, input, me.sub);
   }
@@ -42,7 +42,7 @@ export class EmployeesResolver {
   @Mutation(() => MessageResponse)
   removeEmployee(
     @Args('id', { type: () => Int }) id: number,
-    @CurrentUser() me: JwtPayload,
+    @CurrentUser() me: AuthenticatedUser,
   ) {
     return this.usersService.removeEmployee(id, me.sub);
   }

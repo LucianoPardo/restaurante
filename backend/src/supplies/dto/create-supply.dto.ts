@@ -4,10 +4,12 @@ import {
   IsNotEmpty,
   IsNumber,
   IsString,
+  Max,
   MaxLength,
   Min,
 } from 'class-validator';
 import { Field, Float, InputType, Int } from '@nestjs/graphql';
+import { MAX_AMOUNT } from '../../common/money';
 import { SUPPLY_CATEGORIES } from '../supplies.constants';
 
 // Sirve como body en REST y como "input" en GraphQL; las validaciones valen para los dos
@@ -29,7 +31,14 @@ export class CreateSupplyDto {
   quantity: number;
 
   @Field(() => Float)
-  @IsNumber({}, { message: 'El precio del insumo debe ser un número' })
+  @IsNumber(
+    { maxDecimalPlaces: 2 },
+    {
+      message:
+        'El precio del insumo debe ser un número con 2 decimales como máximo',
+    },
+  )
   @Min(0, { message: 'El precio del insumo no puede ser negativo' })
+  @Max(MAX_AMOUNT, { message: 'El precio del insumo es demasiado grande' })
   price: number;
 }

@@ -4,10 +4,12 @@ import request from 'supertest';
 import { App } from 'supertest/types';
 import { AppModule } from './../src/app.module';
 
-describe('AppController (e2e)', () => {
+// Arranca la app completa, así que necesita la base de datos del .env.
+// Ojo: fuera de producción TypeORM sincroniza las tablas de esa base al arrancar.
+describe('API (e2e)', () => {
   let app: INestApplication<App>;
 
-  beforeEach(async () => {
+  beforeAll(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
       imports: [AppModule],
     }).compile();
@@ -16,14 +18,18 @@ describe('AppController (e2e)', () => {
     await app.init();
   });
 
-  it('/ (GET)', () => {
-    return request(app.getHttpServer())
-      .get('/')
-      .expect(200)
-      .expect('Hello World!');
+  afterAll(async () => {
+    await app.close();
   });
 
-  afterEach(async () => {
-    await app.close();
+  it('pide iniciar sesión en las rutas protegidas', () => {
+    return request(app.getHttpServer()).get('/supplies').expect(401);
+  });
+
+  it('rechaza un login con datos incorrectos', () => {
+    return request(app.getHttpServer())
+      .post('/auth/login')
+      .send({ email: 'nadie@example.com', password: 'incorrecta' })
+      .expect(401);
   });
 });

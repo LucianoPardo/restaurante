@@ -1,7 +1,7 @@
 import { Args, Mutation, Query, Resolver } from '@nestjs/graphql';
 import { CurrentUser } from '../auth/decorators/current-user.decorator';
 import { Public } from '../auth/decorators/public.decorator';
-import type { JwtPayload } from '../auth/jwt-payload.interface';
+import type { AuthenticatedUser } from '../auth/jwt-payload.interface';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateProfileDto } from './dto/update-profile.dto';
 import { User } from './entities/user.entity';
@@ -19,13 +19,13 @@ export class UsersResolver {
   }
 
   @Query(() => User)
-  me(@CurrentUser() user: JwtPayload) {
+  me(@CurrentUser() user: AuthenticatedUser) {
     return this.usersService.findOne(user.sub);
   }
 
   @Mutation(() => User)
   updateMe(
-    @CurrentUser() user: JwtPayload,
+    @CurrentUser() user: AuthenticatedUser,
     @Args('input') input: UpdateProfileDto,
   ) {
     return this.usersService.updateProfile(user.sub, input);

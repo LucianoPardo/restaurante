@@ -1,5 +1,6 @@
-import { IsDateString, IsNumber, Matches, Min } from 'class-validator';
+import { IsDateString, IsNumber, Matches, Max, Min } from 'class-validator';
 import { Field, Float, InputType } from '@nestjs/graphql';
+import { MAX_AMOUNT } from '../../common/money';
 
 @InputType('CreateSaleInput')
 export class CreateSaleDto {
@@ -11,7 +12,11 @@ export class CreateSaleDto {
   fecha: string;
 
   @Field(() => Float)
-  @IsNumber({}, { message: 'El monto debe ser un número' })
+  @IsNumber(
+    { maxDecimalPlaces: 2 },
+    { message: 'El monto debe ser un número con 2 decimales como máximo' },
+  )
   @Min(0, { message: 'El monto no puede ser negativo' })
+  @Max(MAX_AMOUNT, { message: 'El monto es demasiado grande' })
   monto: number;
 }

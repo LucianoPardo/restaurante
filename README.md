@@ -22,7 +22,7 @@ El frontend se comunica con el backend mediante GraphQL. Las rutas REST siguen d
 
 ## Requisitos
 
-- Node.js 20 o superior
+- Node.js 22.12 o superior (o 20.19+)
 - MySQL
 
 ## Puesta en marcha
@@ -33,7 +33,7 @@ El frontend se comunica con el backend mediante GraphQL. Las rutas REST siguen d
 CREATE DATABASE restaurante_nest;
 ```
 
-Las tablas se crean solas al arrancar el backend.
+Las tablas se crean solas al arrancar el backend en desarrollo.
 
 ### 2. Backend
 
@@ -58,6 +58,7 @@ JWT_SECRET=un-texto-largo-y-aleatorio
 ```
 
 Al arrancar por primera vez se crea automáticamente el administrador con `ADMIN_EMAIL` y `ADMIN_PASSWORD`.
+Hay otras variables opcionales (puerto, CORS, zona horaria, modo producción): ver [backend/README.md](backend/README.md).
 
 ```sh
 npm run start:dev

@@ -134,7 +134,7 @@ export function EditSupplyPage() {
         <input
           type="number"
           id="price"
-          step="any"
+          step="0.01"
           min="0"
           value={form.price}
           onChange={(event) => update('price', event.target.value)}

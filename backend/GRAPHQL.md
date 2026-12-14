@@ -23,6 +23,8 @@ Las dos usan los mismos services, validaciones (DTOs) y permisos (guards).
 1. `npm run start:dev`
 2. Abre http://localhost:3000/graphql
 
+GraphiQL solo está disponible en desarrollo: con `NODE_ENV=production` se desactiva.
+
 ### 1. Iniciar sesión
 
 ```graphql
@@ -90,3 +92,9 @@ query {
 | `myReservations` | `createReservation`, `cancelReservation` | Cliente |
 | `reservations` | | Admin, empleado |
 | `sales`, `monthlySales` | `createSale`, `removeSale` | Admin |
+
+Notas:
+
+- `login` acepta como máximo 10 intentos por minuto desde la misma IP.
+- `updateMe` pide `currentPassword` (la contraseña actual) si se cambia el `email` o la `password`.
+- En los `update...`, un campo que no se envía no cambia. Enviar `null` en un campo obligatorio da un error de validación (solo `direccion` y `telefono` admiten `null`, para borrarlos).

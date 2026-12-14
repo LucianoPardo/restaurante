@@ -10,7 +10,7 @@ import {
 } from '@nestjs/common';
 import { Roles } from '../auth/decorators/roles.decorator';
 import { CurrentUser } from '../auth/decorators/current-user.decorator';
-import type { JwtPayload } from '../auth/jwt-payload.interface';
+import type { AuthenticatedUser } from '../auth/jwt-payload.interface';
 import { Role } from './role.enum';
 import { UsersService } from './users.service';
 import { CreateEmployeeDto } from './dto/create-employee.dto';
@@ -40,13 +40,16 @@ export class EmployeesController {
   update(
     @Param('id', ParseIntPipe) id: number,
     @Body() updateEmployeeDto: UpdateEmployeeDto,
-    @CurrentUser() me: JwtPayload,
+    @CurrentUser() me: AuthenticatedUser,
   ) {
     return this.usersService.updateEmployee(id, updateEmployeeDto, me.sub);
   }
 
   @Delete(':id')
-  remove(@Param('id', ParseIntPipe) id: number, @CurrentUser() me: JwtPayload) {
+  remove(
+    @Param('id', ParseIntPipe) id: number,
+    @CurrentUser() me: AuthenticatedUser,
+  ) {
     return this.usersService.removeEmployee(id, me.sub);
   }
 }

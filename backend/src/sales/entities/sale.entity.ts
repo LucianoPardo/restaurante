@@ -1,5 +1,6 @@
 import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
 import { Field, Float, Int, ObjectType } from '@nestjs/graphql';
+import { MONEY_COLUMN } from '../../common/money';
 
 @ObjectType()
 @Entity()
@@ -13,6 +14,6 @@ export class Sale {
   fecha: string;
 
   @Field(() => Float)
-  @Column('float')
+  @Column(MONEY_COLUMN)
   monto: number;
 }

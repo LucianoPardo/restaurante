@@ -8,7 +8,6 @@ import { Reflector } from '@nestjs/core';
 import { ROLES_KEY } from '../decorators/roles.decorator';
 import { Role } from '../../users/role.enum';
 import { getRequest } from '../get-request';
-import type { JwtPayload } from '../jwt-payload.interface';
 
 @Injectable()
 export class RolesGuard implements CanActivate {
@@ -23,7 +22,8 @@ export class RolesGuard implements CanActivate {
       return true;
     }
 
-    const user: JwtPayload | undefined = getRequest(context)['user'];
+    // request.user lo deja el AuthGuard, con el rol actual leído de la base de datos
+    const user = getRequest(context).user;
     if (!user || !requiredRoles.includes(user.role)) {
       throw new ForbiddenException('No tienes permiso para esta acción');
     }

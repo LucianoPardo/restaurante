@@ -138,7 +138,7 @@ export function SalesPage() {
             Monto
             <input
               type="number"
-              step="any"
+              step="0.01"
               min="0"
               value={monto}
               onChange={(event) => setMonto(event.target.value)}

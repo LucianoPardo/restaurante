@@ -1,5 +1,6 @@
 import { Entity, PrimaryGeneratedColumn, Column } from 'typeorm';
 import { Field, Float, Int, ObjectType } from '@nestjs/graphql';
+import { MONEY_COLUMN } from '../../common/money';
 
 // @Entity → tabla de MySQL (TypeORM) · @ObjectType → tipo de GraphQL.
 // La misma clase sirve para las dos cosas.
@@ -23,6 +24,6 @@ export class Supply {
   quantity: number;
 
   @Field(() => Float)
-  @Column('float')
+  @Column(MONEY_COLUMN)
   price: number;
 }
