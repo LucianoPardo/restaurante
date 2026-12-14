@@ -6,6 +6,7 @@ La API funciona de dos formas a la vez:
 - **GraphQL**: una sola dirección, `POST /graphql`, donde el cliente pide exactamente los campos que quiere.
 
 Las dos usan los mismos services, validaciones (DTOs) y permisos (guards).
+El frontend usa **solo GraphQL**. REST queda disponible para probar la API con otras herramientas, como Postman o `curl` (ver las rutas en [README.md](README.md#rutas-rest)).
 
 ## Cómo está armado
 

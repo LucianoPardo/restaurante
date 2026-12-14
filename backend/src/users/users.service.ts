@@ -38,7 +38,7 @@ export class UsersService implements OnApplicationBootstrap {
     const password = this.configService.get<string>('ADMIN_PASSWORD');
     if (!email || !password) {
       this.logger.warn(
-        'No hay ningún admin. Define admin y password en el .env',
+        'No hay ningún admin. Define ADMIN_EMAIL y ADMIN_PASSWORD en el .env para crearlo',
       );
       return;
     }

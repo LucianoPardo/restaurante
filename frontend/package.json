@@ -9,6 +9,9 @@
     "lint": "oxlint",
     "preview": "vite preview"
   },
+  "engines": {
+    "node": "^22.22.0 || >=24.0.0"
+  },
   "dependencies": {
     "chart.js": "^4.6.1",
     "react": "^19.3.1",

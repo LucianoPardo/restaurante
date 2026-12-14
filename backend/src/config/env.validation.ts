@@ -39,7 +39,7 @@ export function validateEnv(config: Record<string, unknown>) {
 
   if (errors.length > 0) {
     throw new Error(
-      `Revisa el archivo .env (ver .env_example):\n- ${errors.join('\n- ')}`,
+      `Revisa el archivo .env (ver .env.example):\n- ${errors.join('\n- ')}`,
     );
   }
   return config;
